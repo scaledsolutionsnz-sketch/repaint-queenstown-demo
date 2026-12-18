@@ -268,7 +268,7 @@
     onCms(paintReview);
   }
 
-  /* ---------- Gmail compose links (address assembled in JS) ---------- */
+  /* ---------- Email links still in data-gmail form: build them as mailto ---------- */
   /* A link the CMS has given its own href is left alone; only links still
      pointing at "#" are built. */
   var wireGmail = function () {
@@ -277,12 +277,9 @@
       if (current && current !== "#") return;
       var to = a.getAttribute("data-user") + "@" + a.getAttribute("data-domain");
       a.href =
-        "https://mail.google.com/mail/?view=cm&fs=1&to=" +
-        encodeURIComponent(to) +
-        "&su=" + (a.getAttribute("data-su") || "") +
-        "&body=" + (a.getAttribute("data-body") || "");
-      a.target = "_blank";
-      a.rel = "noopener";
+        "mailto:" + to +
+        "?subject=" + (a.getAttribute("data-su") || "") +
+        "&body=" + (a.getAttribute("data-body") || "").replace(/%0A/g, "%0D%0A");
     });
   };
   wireGmail();
